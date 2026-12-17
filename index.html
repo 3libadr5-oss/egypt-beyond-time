@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>EGYPT: BEYOND TIME — Every Place Has a Story</title>
+<meta name="claude:search" content="Egypt: Beyond Time is a bilingual (English/Arabic) interactive museum-style guide to Giza, Karnak and Abu Simbel. Explore a stylized map, tap hotspots, take quizzes and collect passport badges. Dark gold cinematic look, similar to a digital museum.">
+<meta name="description" content="An interactive bilingual journey through Egyptian history: Giza, Karnak and Abu Simbel. Every Place Has a Story.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11100E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 9 5 1l4 8z' fill='%23C5A15B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&display=swap">
+<style>
+:root{--bg:#11100E;--gold:#C5A15B;--sand:#D9C6A0;--stone:#393C32;--line:rgba(197,161,91,.25);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--sand);font:16px/1.65 Inter,Cairo,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+[lang=ar] body{font-family:Cairo,Inter,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Cairo,serif;font-weight:700;line-height:1.15;margin:0 0 .5em;color:#f1e6cc}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{font-family:Cairo,sans-serif}
+h1{font-size:clamp(2.2rem,8vw,4.6rem)}h2{font-size:clamp(1.5rem,4vw,2.2rem)}
+a{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:40px 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(17,16,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 20px;max-width:1080px;margin:0 auto}
+.logo{font-family:'Playfair Display',serif;color:var(--gold);text-decoration:none;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links a{color:var(--sand);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap;font-size:.92rem}
+.links a:hover,.links a[aria-current]{color:var(--gold);background:rgba(197,161,91,.1)}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:9px 18px;border-radius:999px;text-decoration:none;display:inline-block;transition:background .25s,color .25s}
+button:hover,.btn:hover,.btn.p{background:var(--gold);color:#11100E}
+.btn.p:hover{background:var(--sand)}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.hero{position:relative;min-height:calc(100svh - 52px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero.s{min-height:62svh}
+.hero svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-bottom:48px;width:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,var(--bg))}
+.hero .wrap{z-index:2}
+.tag{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
+[lang=ar] .tag{letter-spacing:0}
+.sub{max-width:560px;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--stone);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--sand);display:block;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card svg{display:block;width:100%;height:150px}
+.card div{padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:1.2rem}
+.card p{margin:0;font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button[aria-pressed=true]{background:var(--gold);color:#11100E}
+input[type=search]{font:inherit;width:100%;max-width:360px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#1b1a16;color:var(--sand)}
+.map{width:100%;max-width:340px;margin:0 auto;display:block}
+.two{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr;align-items:center}}
+.tl{list-style:none;padding:0;margin:0;border-inline-start:2px solid var(--gold)}
+.tl li{padding:0 0 18px 20px;position:relative}
+[dir=rtl] .tl li{padding:0 20px 18px 0}
+.tl b{color:var(--gold);display:block}
+.scene{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.scene svg{display:block;width:100%;height:auto}
+.hot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;padding:0;background:rgba(17,16,14,.7);font-weight:700}
+[dir=rtl] .hot{margin:-22px -22px 0 0}
+.hot.on{background:var(--gold);color:#11100E}
+.hot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--gold);animation:pl 2.2s infinite}
+.hot.on::after{display:none}
+@keyframes pl{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.panel{background:var(--stone);border:1px solid var(--gold);border-radius:12px;padding:18px;margin-top:14px;min-height:96px}
+.bar{height:8px;background:#000;border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.opt{display:block;width:100%;text-align:start;margin:8px 0;border-radius:10px;border-color:var(--line);color:var(--sand)}
+.opt.ok{background:#2f4a2c;border-color:#7fbf6f;color:#fff}.opt.no{background:#5a2a24;border-color:#d97a6a;color:#fff}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.badge{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--stone);opacity:.45}
+.badge.u{opacity:1;border-color:var(--gold)}
+.pass{border:2px solid var(--gold);border-radius:14px;padding:22px;background:linear-gradient(160deg,#1b1a16,#2a2c24)}
+.stamp{display:inline-block;border:2px solid var(--gold);border-radius:8px;padding:4px 12px;margin:4px;transform:rotate(-3deg)}
+.stamp.x{opacity:.3;border-style:dashed}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--gold);color:#11100E;padding:10px 20px;border-radius:999px;z-index:60;max-width:90vw;text-align:center}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:.88rem;text-align:center}
+#ld{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:99;transition:opacity .6s;color:var(--gold);letter-spacing:.3em}
+#ld.h{opacity:0;pointer-events:none}
+.src{font-size:.85rem;opacity:.85}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="ld" aria-hidden="true">EGYPT · BEYOND TIME</div>
+<header><div class="nav"><a class="logo" href="#home">EGYPT</a><nav class="links" id="nv" aria-label="Main"></nav><button id="lg" data-a="lang" aria-label="Language">عربي</button></div></header>
+<main id="app" tabindex="-1"></main>
+<footer><div class="wrap" id="ft"></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const S={l:'en',seen:[],vis:[],sc:{},ach:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('ebt')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ebt',JSON.stringify(S))}catch(e){}};
+const t=x=>Array.isArray(x)?x[S.l==='ar'?1:0]:x;
+const U={
+nav:[['home',['Home','الرئيسية']],['explore',['Explore','استكشف']],['mode',['Exploration Mode','وضع الاستكشاف']],['passport',['Passport','جواز المستكشف']]],
+tag:['Every Place Has a Story.','لكل مكان حكاية.'],
+h1:['A Civilization Beyond Time.','حضارة تتجاوز الزمن.'],
+sub:['Walk through Giza, Karnak and Abu Simbel. Discover, learn and collect your stamps.','تجوّل بين الجيزة والكرنك وأبو سمبل. اكتشف وتعلّم واجمع أختامك.'],
+cta:['Start Exploring','ابدأ الاستكشاف'],
+feat:['Featured destinations','وجهات مميزة'],
+intro:['Ancient Egypt','مصر القديمة'],
+introp:['The sites in this guide span the pharaonic age, from the 4th Dynasty pyramid builders to the temple-building kings of the New Kingdom and the modern rescue of Abu Simbel.','تغطي المواقع في هذا الدليل العصر الفرعوني، من بناة أهرامات الأسرة الرابعة إلى ملوك الدولة الحديثة بناة المعابد، وصولًا إلى إنقاذ معبد أبو سمبل في العصر الحديث.'],
+all:['All','الكل'],search:['Search places','ابحث عن مكان'],none:['No places match.','لا توجد نتائج.'],
+mapn:['Stylized map, not to scale. Tap a marker.','خريطة تخطيطية غير دقيقة المقياس. اضغط على علامة.'],
+view:['Discover','اكتشف'],tlh:['Timeline','الخط الزمني'],fh:['Key facts','حقائق رئيسية'],hh:['Interactive hotspots','نقاط تفاعلية'],
+hint:['Tap a numbered marker to reveal its story.','اضغط على علامة مرقمة لتكشف حكايتها.'],
+rel:['Related destinations','وجهات ذات صلة'],qz:['Start Quiz','ابدأ الاختبار'],src:['Source','المصدر'],
+play:['Play narration','تشغيل الشرح'],pause:['Pause narration','إيقاف مؤقت'],
+found:['discovered','تم اكتشاف'],close:['Close','إغلاق'],
+q:['Question','السؤال'],next:['Next','التالي'],fin:['See results','النتيجة'],retry:['Try again','أعد المحاولة'],
+score:['Your score','نتيجتك'],good:['Correct!','إجابة صحيحة!'],bad:['Not quite. Correct answer highlighted.','ليست صحيحة. الإجابة الصحيحة مظللة.'],
+pp:['Explorer Passport','جواز المستكشف'],vh:['Visited places','الأماكن التي زرتها'],bh:['Achievements','الإنجازات'],
+reset:['Reset progress','مسح التقدم'],reset2:['Tap again to confirm','اضغط مرة أخرى للتأكيد'],
+modeh:['Exploration Mode','وضع الاستكشاف'],modep:['Choose a landmark, then find every hotspot. Keyboard: Tab to a marker, Enter to open, Esc to close.','اختر معلمًا ثم اكتشف كل النقاط. بلوحة المفاتيح: Tab للتنقل، Enter للفتح، Esc للإغلاق.'],
+unl:['Badge unlocked: ','تم فتح الشارة: '],
+note:['Illustrations are stylized artwork, not photographs.','الرسوم فنية تخطيطية وليست صورًا فوتوغرافية.'],
+hrs:['Opening hours','ساعات العمل']};
+const A=[
+['first',['First Discovery','أول اكتشاف'],['Open your first hotspot.','افتح أول نقطة تفاعلية.'],()=>S.seen.length>=1],
+['expl',['Explorer','مستكشف'],['Visit all three destination pages.','زُر صفحات الوجهات الثلاث.'],()=>S.vis.length>=3],
+['mast',['History Master','سيد التاريخ'],['Score 5/5 on any quiz.','احصل على 5/5 في أي اختبار.'],()=>Object.values(S.sc).some(v=>v>=5)],
+['egy',['Egypt Explorer','مستكشف مصر'],['Discover every hotspot.','اكتشف كل النقاط التفاعلية.'],()=>S.seen.length>=9]];
+const D={
+giza:{n:['Giza Pyramids','أهرامات الجيزة'],reg:'giza',loc:['Giza','الجيزة'],
+ src:'https://egymonuments.gov.eg/archaeological-sites/giza-plateau/',hrs:['Daily 08:00–16:00','يوميًا 08:00–16:00'],
+ d:['Pyramids and the Sphinx, final resting places of 4th Dynasty kings.','أهرام وأبو الهول، مثوى ملوك الأسرة الرابعة.'],
+ intro:['The pyramids of Giza and the Great Sphinx are among the most popular tourist destinations in the world, and already were in Roman times. Each pyramid was the final resting place of a king of the 4th Dynasty. The Great Pyramid was built for Khufu, and the other two for Khafre and Menkaure, his son and grandson.','تُعد أهرامات الجيزة وأبو الهول من أشهر الوجهات السياحية في العالم، وكانت كذلك منذ العصر الروماني. كان كل هرم مثوى أخيرًا لملك من الأسرة الرابعة. بُني الهرم الأكبر للملك خوفو، والهرمان الآخران لخفرع ومنكاورع، ابنه وحفيده.'],
+ tl:[[['c. 2613–2494 BC','حوالي 2613–2494 ق.م'],['The 4th Dynasty','عصر الأسرة الرابعة']],[['c. 2589–2566 BC','حوالي 2589–2566 ق.م'],['Reign of Khufu, for whom the Great Pyramid was built','عهد الملك خوفو الذي بُني له الهرم الأكبر']],[['After Khufu','بعد خوفو'],['Pyramids of Khafre (his son) and Menkaure (his grandson)','هرما خفرع (ابنه) ومنكاورع (حفيده)']]],
+ f:[['Khufu’s pyramid is the oldest and largest of the three.','هرم خوفو هو الأقدم والأكبر بين الأهرام الثلاثة.'],['The first building to exceed its height would not be built for another 3,800 years.','لم يُبنَ مبنى يتجاوز ارتفاعه إلا بعد 3,800 عام.'],['Each complex had queens’ pyramids, a satellite pyramid, mastaba tombs, boat burials and two temples linked by a causeway.','ضم كل مجمع أهرامًا للملكات وهرمًا صغيرًا رمزيًا ومقابر مصاطب ومراكب مدفونة ومعبدين يربطهما طريق صاعد.']],
+ hs:[{x:38,y:42,t:['The Great Pyramid','الهرم الأكبر'],d:['Built for king Khufu (c. 2589–2566 BC). It is both the oldest and the largest of the three pyramids.','بُني للملك خوفو (حوالي 2589–2566 ق.م)، وهو الأقدم والأكبر بين الأهرام الثلاثة.']},
+ {x:70,y:55,t:['Khafre and Menkaure','خفرع ومنكاورع'],d:['The other two pyramids were built for Khafre and Menkaure, Khufu’s son and grandson.','بُني الهرمان الآخران لخفرع ومنكاورع، ابن خوفو وحفيده.']},
+ {x:20,y:80,t:['The wider complex','المجمع الأوسع'],d:['A valley temple near water where boats could dock led into the complex; a funerary temple stood near the pyramid base, where priests maintained the king’s cult.','كان معبد الوادي قرب الماء حيث ترسو المراكب ويؤدي إلى المجمع، وكان المعبد الجنائزي عند قاعدة الهرم حيث يقيم الكهنة شعائر الملك.']}],
+ q:[{q:['Giza’s pyramids were built for kings of which dynasty?','لملوك أي أسرة بُنيت أهرامات الجيزة؟'],o:[['3rd','الثالثة'],['4th','الرابعة'],['12th','الثانية عشرة']],a:1},
+ {q:['For whom was the Great Pyramid built?','لمن بُني الهرم الأكبر؟'],o:[['Khufu','خوفو'],['Khafre','خفرع'],['Menkaure','منكاورع']],a:0},
+ {q:['Which of the three pyramids is the oldest and largest?','أي الأهرام الثلاثة هو الأقدم والأكبر؟'],o:[['Menkaure’s','هرم منكاورع'],['Khafre’s','هرم خفرع'],['Khufu’s','هرم خوفو']],a:2},
+ {q:['How long before a building exceeded the Great Pyramid’s height?','كم مضى قبل أن يتجاوز مبنى ارتفاع الهرم الأكبر؟'],o:['380 years','3,800 years','38 years'].map((x,i)=>i==1?['3,800 years','3,800 عام']:[x,x==='380 years'?'380 عامًا':'38 عامًا']),a:1},
+ {q:['Where was the valley temple located?','أين كان معبد الوادي؟'],o:[['On or near a body of water','على أو قرب مسطح مائي'],['On the pyramid’s peak','على قمة الهرم'],['Deep underground','في أعماق الأرض']],a:0}]},
+karnak:{n:['Karnak Temple','معبد الكرنك'],reg:'luxor',loc:['Luxor','الأقصر'],
+ src:'https://egymonuments.gov.eg/archaeological-sites/karnak',hrs:['Daily 06:00–17:00','يوميًا 06:00–17:00'],
+ d:['Ipet-Sut, the Most Select of Places, home of Amun’s cult.','إيبت سوت، أكثر الأماكن اختيارًا، مقر عبادة آمون.'],
+ intro:['Called Ipet-Sut, “The Most Select of Places”, by the ancient Egyptians, Karnak lies on the east bank of Thebes (modern Luxor). It is a complex of temples; in the Great Temple of Amun the cult of Amun of Thebes was conducted, and its priesthood held great political power.','أسماه المصريون القدماء إيبت سوت، «أكثر الأماكن اختيارًا»، ويقع على الضفة الشرقية لطيبة (الأقصر حاليًا). وهو مجمع معابد، وفي معبد آمون الكبير كانت تُقام عبادة آمون طيبة، وكان لكهنته نفوذ سياسي كبير.'],
+ tl:[[['c. 2112–2063 BC','حوالي 2112–2063 ق.م'],['Earliest evidence of the temple, from the reign of Intef II','أقدم دليل على المعبد من عهد إنتف الثاني']],[['c. 1550–1069 BC','حوالي 1550–1069 ق.م'],['New Kingdom: nearly every king left his mark','الدولة الحديثة: ترك كل ملك تقريبًا بصمته']],[['c. 1294–1213 BC','حوالي 1294–1213 ق.م'],['Sety I and Rameses II build and decorate the Hypostyle Hall','سيتي الأول ورمسيس الثاني يبنيان القاعة ذات الأعمدة ويزخرفانها']],[['305–30 BC','305–30 ق.م'],['Ptolemaic Period, with later Roman additions','العصر البطلمي، مع إضافات رومانية لاحقة']]],
+ f:[['The Great Hypostyle Hall is a forest of 134 columns.','القاعة ذات الأعمدة الكبرى غابة من 134 عمودًا.'],['Karnak and Luxor Temple were linked by a processional way lined with sphinxes, used in the Opet Festival.','ربط طريق احتفالي تصطف عليه تماثيل أبي الهول بين الكرنك ومعبد الأقصر، وكان يُستخدم في عيد الأوبت.'],['The temple is built on an east–west axis and also has a north–south axis toward Luxor Temple.','بُني المعبد على محور شرقي غربي وله أيضًا محور شمالي جنوبي نحو معبد الأقصر.']],
+ hs:[{x:30,y:55,t:['Great Hypostyle Hall','القاعة ذات الأعمدة الكبرى'],d:['134 columns, 15 metres high; the central twelve stand 21 metres tall. Most construction and all decoration are from Sety I and Rameses II.','134 عمودًا بارتفاع 15 مترًا، والاثنا عشر الأوسطى بارتفاع 21 مترًا. معظم البناء وكل الزخرفة من عهد سيتي الأول ورمسيس الثاني.']},
+ {x:62,y:30,t:['Hatshepsut’s obelisk','مسلة حتشبسوت'],d:['The larger of two obelisks stands almost 30 metres tall and weighs over 300 tons.','أكبر المسلتين يقارب ارتفاعها 30 مترًا ويزيد وزنها على 300 طن.']},
+ {x:80,y:78,t:['The sacred lake','البحيرة المقدسة'],d:['Priests purified themselves here before carrying out temple rituals.','كان الكهنة يتطهرون هنا قبل أداء الطقوس في المعبد.']}],
+ q:[{q:['What did the ancient Egyptians call Karnak?','ماذا أسمى المصريون القدماء الكرنك؟'],o:[['Ipet-Sut','إيبت سوت'],['Thebes','طيبة'],['Akh-menu','أخ منو']],a:0},
+ {q:['How many columns are in the Great Hypostyle Hall?','كم عدد أعمدة القاعة ذات الأعمدة الكبرى؟'],o:['64','134','200'],a:1},
+ {q:['Whose cult was conducted in the Great Temple?','عبادة من كانت تُقام في المعبد الكبير؟'],o:[['Amun','آمون'],['Aten','آتون'],['Hathor','حتحور']],a:0},
+ {q:['Which festival used the way linking Karnak and Luxor Temple?','أي عيد استخدم الطريق بين الكرنك ومعبد الأقصر؟'],o:[['Sed Festival','عيد السد'],['Opet Festival','عيد الأوبت'],['Wag Festival','عيد الواج']],a:1},
+ {q:['Who erected the larger obelisk, almost 30 m tall?','من أقام المسلة الأكبر بارتفاع نحو 30 مترًا؟'],o:[['Hatshepsut','حتشبسوت'],['Khufu','خوفو'],['Intef II','إنتف الثاني']],a:0}]},
+'abu-simbel':{n:['Abu Simbel','أبو سمبل'],reg:'aswan',loc:['Aswan','أسوان'],
+ src:'https://egymonuments.gov.eg/archaeological-sites/abu-simbel/',hrs:['Daily 06:00–17:00','يوميًا 06:00–17:00'],
+ d:['Rock-cut temples of Ramesses II, moved in 1968 to escape the High Dam waters.','معبدان منحوتان في الصخر للملك رمسيس الثاني، نُقلا عام 1968.'],
+ intro:['The Great Temple of Abu Simbel, in Nubia near Egypt’s southern border, was cut into the living rock by Ramesses II the Great of the Nineteenth Dynasty around 1264 BC. It is best known for the four colossal seated statues of its façade.','نُحت معبد أبو سمبل الكبير في النوبة قرب الحدود الجنوبية لمصر في الصخر الحي بأمر رمسيس الثاني من الأسرة التاسعة عشرة حوالي 1264 ق.م. ويُعرف بتماثيله الأربعة الجالسة الضخمة على الواجهة.'],
+ tl:[[['c. 1264 BC','حوالي 1264 ق.م'],['Cut into the rock by Ramesses II','نُحت في الصخر بأمر رمسيس الثاني']],[['1968','1968'],['Temples moved after the Aswan High Dam threatened to submerge them','نُقل المعبدان بعد أن هدد السد العالي بإغراقهما']],[['1979','1979'],['Admitted to UNESCO’s World Heritage list','أُدرج في قائمة اليونسكو للتراث العالمي']]],
+ f:[['On 22 February and 22 October the sun’s rays reach the innermost statues.','في 22 فبراير و22 أكتوبر تصل أشعة الشمس إلى التماثيل الداخلية.'],['The Small Temple honours Hathor and Queen Nefertari.','المعبد الصغير مكرس لحتحور والملكة نفرتاري.'],['The relocation was an international effort led by UNESCO.','كان النقل جهدًا دوليًا بقيادة اليونسكو.']],
+ hs:[{x:50,y:55,t:['The colossal façade','الواجهة الضخمة'],d:['Four imposing seated colossal statues dominate it. One collapsed in an ancient earthquake, and its fragments can still be seen.','تهيمن عليها أربعة تماثيل جالسة ضخمة. سقط أحدها في زلزال قديم ولا تزال أجزاؤه ظاهرة.']},
+ {x:50,y:78,t:['The sanctuary','قدس الأقداس'],d:['Four deities sit here: Amun Ra, Ra Horakhty, Ptah and a deified Ramesses II. Sunlight reaches them on two days a year.','يجلس هنا أربعة آلهة: آمون رع ورع حور آخته وبتاح ورمسيس الثاني المؤله. تصل إليهم الشمس يومين في السنة.']},
+ {x:88,y:62,t:['The Small Temple','المعبد الصغير'],d:['Dedicated to Hathor and Nefertari. Her colossi match her husband’s in size, a very rare display.','مكرس لحتحور ونفرتاري. تماثيلها بحجم تماثيل زوجها، وهذا نادر جدًا.']}],
+ q:[{q:['Who had the Great Temple cut into the rock?','من أمر بنحت المعبد الكبير في الصخر؟'],o:[['Ramesses II','رمسيس الثاني'],['Khufu','خوفو'],['Sety I','سيتي الأول']],a:0},
+ {q:['On which days does sunlight reach the inner statues?','في أي يومين تصل الشمس إلى التماثيل الداخلية؟'],o:[['21 March & 21 September','21 مارس و21 سبتمبر'],['22 February & 22 October','22 فبراير و22 أكتوبر'],['1 January & 1 July','1 يناير و1 يوليو']],a:1},
+ {q:['Why were the temples moved in 1968?','لماذا نُقل المعبدان عام 1968؟'],o:[['The Aswan High Dam threatened to submerge them','السد العالي هدد بإغراقهما'],['An earthquake','بسبب زلزال'],['A new road','لشق طريق جديد']],a:0},
+ {q:['To whom is the Small Temple dedicated?','لمن كُرس المعبد الصغير؟'],o:[['Amun and Mut','آمون وموت'],['Hathor and Nefertari','حتحور ونفرتاري'],['Ptah and Ra','بتاح ورع']],a:1},
+ {q:['In which year was it admitted to UNESCO’s World Heritage list?','في أي عام أُدرج في قائمة التراث العالمي؟'],o:['1968','1979','1990'],a:1}]}};
+const K=Object.keys(D);
+const SC={
+giza:'<rect width="100" height="60" fill="url(#g)"/><circle cx="78" cy="14" r="6" fill="#C5A15B" opacity=".8"/><path d="M8 48 38 14 68 48Z" fill="#b08d4f"/><path d="M38 14 68 48 50 48Z" fill="#8c6f3a"/><path d="M50 48 70 26 92 48Z" fill="#a07f45"/><path d="M70 26 92 48 78 48Z" fill="#7a6030"/><rect y="46" width="100" height="14" fill="#d9c6a0" opacity=".9"/>',
+karnak:'<rect width="100" height="60" fill="url(#g)"/><path d="M62 8 65 40H59Z" fill="#C5A15B"/><g fill="#a07f45">'+[8,18,28,38,48].map(x=>`<rect x="${x}" y="16" width="6" height="34"/><rect x="${x-1}" y="14" width="8" height="3"/>`).join('')+'</g><rect y="46" width="100" height="14" fill="#d9c6a0" opacity=".9"/><ellipse cx="82" cy="52" rx="14" ry="3" fill="#393C32"/>',
+'abu-simbel':'<rect width="100" height="60" fill="url(#g)"/><path d="M4 56 14 10H86L96 56Z" fill="#8c6f3a"/><rect x="40" y="38" width="20" height="18" fill="#11100E"/>'+[16,32,56,72].map(x=>`<rect x="${x}" y="20" width="12" height="36" fill="#b08d4f"/><circle cx="${x+6}" cy="16" r="4" fill="#C5A15B"/>`).join('')+'<rect x="88" y="40" width="12" height="16" fill="#a07f45"/>'};
+const sc=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${t(D[k].n)}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1a16"/><stop offset="1" stop-color="#5a4524"/></linearGradient></defs>${SC[k]}</svg>`;
+const card=k=>`<a class="card" href="#${k}">${sc(k)}<div><h3>${t(D[k].n)}</h3><p>${t(D[k].loc)} — ${t(D[k].d)}</p></div></a>`;
+let ST={f:'all',s:'',mode:'giza',qi:0,sco:0,ans:null,k:null,open:null,rs:false};
+const route=()=>{let h=location.hash.slice(1)||'home';return h};
+function toast(m){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function chk(){A.forEach(a=>{if(!S.ach.includes(a[0])&&a[3]()){S.ach.push(a[0]);toast(t(U.unl)+t(a[1]))}});save()}
+function hsx(k,id){const d=D[k];const n=d.hs.filter((_,i)=>S.seen.includes(k+i)).length;
+return `<div class="scene">${sc(k)}${d.hs.map((h,i)=>`<button class="hot ${S.seen.includes(k+i)?'on':''}" style="left:${h.x}%;top:${h.y}%" data-a="hs" data-k="${k}" data-i="${i}" aria-label="${t(h.t)}">${i+1}</button>`).join('')}</div>
+<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${d.hs.length}" aria-valuenow="${n}"><i style="width:${n/d.hs.length*100}%"></i></div><small>${n}/${d.hs.length} ${t(U.found)}</small>
+<div class="panel" id="pn" aria-live="polite">${ST.open&&ST.open[0]===k?pn(k,ST.open[1]):`<em>${t(U.hint)}</em>`}</div>`}
+const pn=(k,i)=>{const h=D[k].hs[i];return `<h3>${t(h.t)}</h3><p>${t(h.d)}</p><button data-a="cl">${t(U.close)}</button>`};
+function home(){return `<div class="hero">${sc('giza')}<div class="wrap"><p class="tag">${t(U.tag)}</p><h1>${t(U.h1)}</h1><p class="sub">${t(U.sub)}</p><a class="btn p" href="#explore">${t(U.cta)}</a></div></div>
+<section class="wrap"><h2>${t(U.feat)}</h2><div class="grid">${K.map(card).join('')}</div></section>
+<section class="wrap"><h2>${t(U.intro)}</h2><p style="max-width:680px">${t(U.introp)}</p><p class="src">${t(U.note)}</p></section>`}
+function explore(){const q=ST.s.toLowerCase();const r=K.filter(k=>(ST.f==='all'||D[k].reg===ST.f)&&(!q||D[k].n.concat(D[k].d,D[k].loc).join(' ').toLowerCase().includes(q)));
+const dots={giza:[52,20],karnak:[55,58],'abu-simbel':[58,80]};
+return `<section class="wrap"><h1 style="font-size:2.4rem">${t(U.nav[1][1])}</h1><div class="two"><div><svg class="map" viewBox="0 0 100 100" role="group" aria-label="${t(U.mapn)}"><path d="M20 10 68 8 76 20 86 34 84 56 62 92 20 92Z" fill="#393C32" stroke="#C5A15B"/><path d="M52 8C56 30 46 50 54 70S52 90 54 92" fill="none" stroke="#5b8a9a" stroke-width="2"/>${K.map(k=>`<a href="#${k}" aria-label="${t(D[k].n)}"><circle cx="${dots[k][0]}" cy="${dots[k][1]}" r="4.5" fill="#C5A15B"/><text x="${dots[k][0]+7}" y="${dots[k][1]+1.5}" font-size="5" fill="#D9C6A0">${t(D[k].loc)}</text></a>`).join('')}</svg><p class="src" style="text-align:center">${t(U.mapn)}</p></div>
+<div><input type="search" id="se" value="${ST.s.replace(/"/g,'')}" placeholder="${t(U.search)}" aria-label="${t(U.search)}"><div class="chips">${[['all',U.all],['giza',D.giza.loc],['luxor',D.karnak.loc],['aswan',D['abu-simbel'].loc]].map(c=>`<button data-a="f" data-v="${c[0]}" aria-pressed="${ST.f===c[0]}">${t(c[1])}</button>`).join('')}</div></div></div>
+<div class="grid" style="margin-top:20px">${r.length?r.map(card).join(''):`<p>${t(U.none)}</p>`}</div></section>`}
+function place(k){const d=D[k];if(!S.vis.includes(k)){S.vis.push(k);chk()}
+return `<div class="hero s">${sc(k)}<div class="wrap"><p class="tag">${t(d.loc)}</p><h1>${t(d.n)}</h1></div></div>
+<section class="wrap two"><div><p>${t(d.intro[0]?d.intro:'')}</p><button data-a="play" id="pl">${t(U.play)}</button><p class="src">${t(U.hrs)}: ${t(d.hrs)}</p></div><div><h2>${t(U.fh)}</h2><ul>${d.f.map(f=>`<li>${t(f)}</li>`).join('')}</ul></div></section>
+<section class="wrap two"><div><h2>${t(U.tlh)}</h2><ul class="tl">${d.tl.map(e=>`<li><b>${t(e[0])}</b>${t(e[1])}</li>`).join('')}</ul></div><div><h2>${t(U.hh)}</h2>${hsx(k)}</div></section>
+<section class="wrap"><a class="btn p" href="#quiz-${k}">${t(U.qz)}</a><p class="src">${t(U.src)}: <a href="${d.src}" target="_blank" rel="noopener">egymonuments.gov.eg</a></p></section>
+<section class="wrap"><h2>${t(U.rel)}</h2><div class="grid">${K.filter(x=>x!==k).map(card).join('')}</div></section>`}
+function mode(){return `<section class="wrap"><h1 style="font-size:2.4rem">${t(U.modeh)}</h1><p>${t(U.modep)}</p><div class="chips">${K.map(k=>`<button data-a="m" data-k="${k}" aria-pressed="${ST.mode===k}">${t(D[k].n)}</button>`).join('')}</div>${hsx(ST.mode)}<p class="src">${t(U.src)}: <a href="${D[ST.mode].src}" target="_blank" rel="noopener">egymonuments.gov.eg</a></p></section>`}
+function quiz(k){const d=D[k];const Q=d.q;
+if(ST.k!==k){ST.k=k;ST.qi=0;ST.sco=0;ST.ans=null}
+if(ST.qi>=Q.length){const best=Math.max(S.sc[k]||0,ST.sco);S.sc[k]=best;chk();return `<section class="wrap"><h1>${t(d.n)}</h1><h2>${t(U.score)}: ${ST.sco}/${Q.length}</h2><div class="bar"><i style="width:${ST.sco/Q.length*100}%"></i></div><button data-a="rt">${t(U.retry)}</button> <a class="btn p" href="#${k}">${t(d.n)}</a> <a class="btn" href="#passport">${t(U.pp)}</a></section>`}
+const q=Q[ST.qi];
+return `<section class="wrap" style="max-width:720px"><p class="tag">${t(d.n)} · ${t(U.q)} ${ST.qi+1}/${Q.length}</p><div class="bar"><i style="width:${ST.qi/Q.length*100}%"></i></div><h2>${t(q.q)}</h2><div role="group">${q.o.map((o,i)=>`<button class="opt ${ST.ans!==null?(i===q.a?'ok':(i===ST.ans?'no':'')):''}" data-a="an" data-i="${i}" ${ST.ans!==null?'disabled':''}>${t(o)}</button>`).join('')}</div>${ST.ans!==null?`<p role="status">${ST.ans===q.a?t(U.good):t(U.bad)}</p><button class="btn p" data-a="nx">${ST.qi+1>=Q.length?t(U.fin):t(U.next)}</button>`:''}</section>`}
+function passport(){const tot=K.reduce((n,k)=>n+D[k].hs.length,0);
+return `<section class="wrap"><div class="pass"><h1>${t(U.pp)}</h1><h3>${t(U.vh)}</h3>${K.map(k=>`<span class="stamp ${S.vis.includes(k)?'':'x'}">${t(D[k].n)}</span>`).join('')}<div class="bar"><i style="width:${S.seen.length/tot*100}%"></i></div><small>${S.seen.length}/${tot} ${t(U.found)}</small></div>
+<h2 style="margin-top:28px">${t(U.bh)}</h2><div class="badges">${A.map(a=>`<div class="badge ${S.ach.includes(a[0])?'u':''}"><h3>${S.ach.includes(a[0])?'★ ':'🔒 '}${t(a[1])}</h3><p>${t(a[2])}</p></div>`).join('')}</div><p style="margin-top:24px"><button data-a="rs">${ST.rs?t(U.reset2):t(U.reset)}</button></p></section>`}
+function render(){let h=route(),b;speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();
+if(h==='home')b=home();else if(h==='explore')b=explore();else if(h==='mode')b=mode();else if(h==='passport')b=passport();else if(D[h])b=place(h);else if(h.startsWith('quiz-')&&D[h.slice(5)])b=quiz(h.slice(5));else{location.hash='home';return}
+if(!h.startsWith('quiz-'))ST.k=null;
+$('#app').innerHTML=b;
+$('#nv').innerHTML=U.nav.map(n=>`<a href="#${n[0]}" ${h===n[0]?'aria-current="page"':''}>${t(n[1])}</a>`).join('');
+$('#lg').textContent=S.l==='ar'?'English':'عربي';
+$('#ft').innerHTML=`<p>EGYPT: BEYOND TIME — ${t(U.tag)}</p><p class="src">${t(U.note)} <a href="https://egymonuments.gov.eg" target="_blank" rel="noopener">egymonuments.gov.eg</a></p>`;
+const n=D[h]?D[h].n:(U.nav.find(x=>x[0]===h)||[0,['Quiz','اختبار']])[1];document.title=t(n)+' — EGYPT: BEYOND TIME';
+const se=$('#se');if(se)se.addEventListener('input',e=>{ST.s=e.target.value;const p=e.target.selectionStart;render();const s2=$('#se');s2.focus();s2.setSelectionRange(p,p)})}
+function setLang(){document.documentElement.lang=S.l;document.documentElement.dir=S.l==='ar'?'rtl':'ltr'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,i=+b.dataset.i;
+if(a==='lang'){S.l=S.l==='ar'?'en':'ar';setLang();save();render()}
+else if(a==='hs'){ST.open=[k,i];if(!S.seen.includes(k+i)){S.seen.push(k+i);chk()}render();const p=$('#pn');if(p)p.scrollIntoView({block:'nearest'})}
+else if(a==='cl'){ST.open=null;render()}
+else if(a==='f'){ST.f=b.dataset.v;render()}
+else if(a==='m'){ST.mode=k;ST.open=null;render()}
+else if(a==='an'){ST.ans=i;if(i===D[ST.k].q[ST.qi].a)ST.sco++;render()}
+else if(a==='nx'){ST.qi++;ST.ans=null;render()}
+else if(a==='rt'){ST.qi=0;ST.sco=0;ST.ans=null;render()}
+else if(a==='rs'){if(ST.rs){S.seen=[];S.vis=[];S.sc={};S.ach=[];ST.rs=false;save()}else ST.rs=true;render()}
+else if(a==='play'){const ss=window.speechSynthesis;if(!ss){b.hidden=true;return}
+if(ss.speaking&&!ss.paused){ss.pause();b.textContent=t(U.play)}else if(ss.paused){ss.resume();b.textContent=t(U.pause)}
+else{const u=new SpeechSynthesisUtterance(t(D[route()].intro));u.lang=S.l==='ar'?'ar-EG':'en-US';u.onend=()=>{b.textContent=t(U.play)};ss.speak(u);b.textContent=t(U.pause)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ST.open){ST.open=null;render()}});
+addEventListener('hashchange',()=>{ST.open=null;render();scrollTo(0,0)});
+setLang();render();addEventListener('load',()=>setTimeout(()=>$('#ld').classList.add('h'),400));
+if(document.readyState==='complete')$('#ld').classList.add('h');
+</script>
+</body>
+</html>
